@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get Started with Gemini API JS/TS SDK</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.run/@google/genai",
+    "safevalues/dom": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/dom/index.js",
+    "safevalues/": "https://esm.sh/safevalues@^1.2.0/",
+    "safevalues": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/index.js",
+    "markdown-it": "https://esm.sh/markdown-it@^14.1.0",
+    "sortablejs": "https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/modular/sortable.complete.esm.js",
+    "monaco-editor/": "https://esm.sh/monaco-editor@^0.52.2/",
+    "@monaco-editor/loader": "https://esm.sh/@monaco-editor/loader@^1.5.0",
+    "monaco-editor": "https://aistudiocdn.com/monaco-editor@^0.53.0"
+  }
+}
+</script>
+  </head>
+  <body class="bg-[#1e1e1e] text-gray-300 font-sans m-0 p-4 flex flex-col min-h-screen">
+    <header class="bg-[#1e1e1e] p-4 text-gray-300 border-b border-gray-700 sticky top-0 z-50 -m-4 mb-0">
+      <div class="flex items-center gap-2 text-lg my-2">
+        <i class="fa-regular fa-file-lines"></i>
+        <span id="notebook-title">Get Started with Gemini API JS/TS SDK</span>
+      </div>
+      <nav class="flex gap-1 border-t border-gray-700 pt-2">
+        <div class="menu-item relative inline-block">
+          <button class="menu-button bg-transparent text-gray-300 border-none px-2 py-1 text-sm rounded cursor-pointer hover:bg-gray-700 hover:text-white">File</button>
+          <div class="dropdown-content hidden absolute bg-[#2d2d30] min-w-[180px] shadow-lg z-[100] rounded border border-gray-600 py-1">
+            <button id="new-btn" class="dropdown-button">New</button>
+            <button id="download-btn" class="dropdown-button">Download (.js)</button>
+            <button id="github-btn" class="dropdown-button">View on GitHub</button>
+          </div>
+        </div>
+        <div class="menu-item relative inline-block">
+          <button class="menu-button bg-transparent text-gray-300 border-none px-2 py-1 text-sm rounded cursor-pointer hover:bg-gray-700 hover:text-white">Edit</button>
+          <div class="dropdown-content hidden absolute bg-[#2d2d30] min-w-[180px] shadow-lg z-[100] rounded border border-gray-600 py-1">
+            <button id="cut-cell-btn" class="dropdown-button">Cut Cell</button>
+            <button id="copy-cell-btn" class="dropdown-button">Copy Cell</button>
+            <button id="paste-cell-btn" class="dropdown-button">Paste Cell</button>
+          </div>
+        </div>
+        <div class="menu-item relative inline-block">
+          <button class="menu-button bg-transparent text-gray-300 border-none px-2 py-1 text-sm rounded cursor-pointer hover:bg-gray-700 hover:text-white">View</button>
+          <div class="dropdown-content hidden absolute bg-[#2d2d30] min-w-[180px] shadow-lg z-[100] rounded border border-gray-600 py-1">
+            <button id="toggle-fullscreen-btn" class="dropdown-button">Toggle Fullscreen</button>
+            <button id="toggle-line-numbers-btn" class="dropdown-button">Toggle Line Numbers</button>
+          </div>
+        </div>
+        <div class="menu-item relative inline-block">
+          <button class="menu-button bg-transparent text-gray-300 border-none px-2 py-1 text-sm rounded cursor-pointer hover:bg-gray-700 hover:text-white">Insert</button>
+          <div class="dropdown-content hidden absolute bg-[#2d2d30] min-w-[180px] shadow-lg z-[100] rounded border border-gray-600 py-1">
+            <button id="insert-code-btn" class="dropdown-button">Insert Code Cell</button>
+            <button id="insert-md-btn" class="dropdown-button">Insert Markdown Cell</button>
+            <button id="insert-code-above-btn" class="dropdown-button">Insert Code Above</button>
+            <button id="insert-md-above-btn" class="dropdown-button">Insert Markdown Above</button>
+          </div>
+        </div>
+        <div class="menu-item relative inline-block">
+          <button class="menu-button bg-transparent text-gray-300 border-none px-2 py-1 text-sm rounded cursor-pointer hover:bg-gray-700 hover:text-white">Runtime</button>
+          <div class="dropdown-content hidden absolute bg-[#2d2d30] min-w-[180px] shadow-lg z-[100] rounded border border-gray-600 py-1">
+            <button id="run-all-btn" class="dropdown-button">Run All</button>
+            <button id="restart-kernel-btn" class="dropdown-button">Restart Kernel</button>
+            <button id="restart-run-all-btn" class="dropdown-button">Restart & Run All</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="flex-grow p-4">
+        <div id="image-generator" class="my-4 p-4 bg-[#252526] rounded-lg border border-gray-700">
+          <h2 class="text-xl font-bold mb-3 text-gray-200">Image Generation / Editing</h2>
+          <div class="flex flex-col gap-3">
+            <textarea id="image-prompt" class="w-full p-2 bg-gray-800 border border-gray-600 rounded-md text-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" rows="2" placeholder="To generate, enter a prompt. To edit, attach images and enter a prompt."></textarea>
+            
+            <div class="flex items-center gap-4">
+              <label for="image-upload" class="cursor-pointer bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded inline-flex items-center">
+                  <i class="fas fa-upload mr-2"></i>
+                  <span>Attach Images</span>
+              </label>
+              <input type="file" id="image-upload" class="hidden" accept="image/*" multiple>
+              <button id="clear-images-btn" class="hidden bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">Clear All</button>
+            </div>
+            
+            <div id="image-preview-container" class="hidden my-2 flex flex-wrap gap-4">
+              <!-- Image previews will be dynamically inserted here -->
+            </div>
+
+            <div class="flex items-center gap-4">
+              <button id="generate-image-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded self-start disabled:bg-gray-500 disabled:cursor-not-allowed">Generate</button>
+              <div id="aspect-ratio-wrapper">
+                <label for="aspect-ratio" class="text-sm font-medium text-gray-400 mr-2">Aspect Ratio:</label>
+                <select id="aspect-ratio" class="bg-gray-800 border border-gray-600 rounded-md text-gray-300 py-2 px-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  <option value="1:1" selected>Square (1:1)</option>
+                  <option value="16:9">Widescreen (16:9)</option>
+                  <option value="9:16">Portrait (9:16)</option>
+                  <option value="4:3">Landscape (4:3)</option>
+                  <option value="3:4">Tall (3:4)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="image-loading" class="hidden my-4 text-center text-gray-400">
+            <i class="fas fa-spinner fa-spin text-2xl"></i>
+            <p class="mt-2">Generating your image, this may take a moment...</p>
+          </div>
+          <div id="image-result" class="mt-4 flex justify-center"></div>
+        </div>
+        <div id="notebook" class="flex-grow relative"></div>
+    </main>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
